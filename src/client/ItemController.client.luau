@@ -15,13 +15,12 @@ local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local player = Players.LocalPlayer
-local playerGui = player:WaitForChild("PlayerGui")
 local mouse = player:GetMouse()
 local camera = workspace.CurrentCamera
 
 -- Item modules
 local Items = ReplicatedStorage:WaitForChild("Items")
-local ItemUI = require(Items.ItemUI)
+local HotbarState = require(ReplicatedStorage.HotbarState)
 
 -- Grapple Hook
 local GrappleHook = Items:WaitForChild("GrappleHook")
@@ -39,7 +38,7 @@ local ITEMS = {
 		id = "grapple_hook",
 		name = "Grapple",
 		slot = 1,
-		icon = "🪝",
+		icon = "🏹",
 		controller = GrappleController,
 		config = GrappleConfig,
 		needsUpdate = false,
@@ -53,15 +52,6 @@ local ITEMS = {
 		config = JetpackConfig,
 		needsUpdate = true,  -- Jetpack needs per-frame updates
 	},
-	{
-		id = "speed_boost",
-		name = "Speed",
-		slot = 3,
-		icon = "⚡",
-		controller = nil,  -- Not implemented yet
-		config = nil,
-		needsUpdate = false,
-	},
 }
 
 -- State
@@ -71,6 +61,9 @@ local isHoldingActivate = false
 
 -- Movement keys state (for jetpack directional control)
 local moveKeys = {W = false, A = false, S = false, D = false}
+
+-- Forward declare functions that are called before their definition
+local unequipItem
 
 -- Get item by slot number
 local function getItemBySlot(slot)
@@ -124,6 +117,20 @@ local function cleanupItems()
 	end
 end
 
+-- Unequip current item (defined before equipItem so it can be called)
+unequipItem = function()
+	if not equippedItem then return end
+
+	-- Release any active action
+	if equippedItem.controller and equippedItem.controller.release then
+		equippedItem.controller.release()
+	end
+
+	print("[ItemController] Unequipped:", equippedItem.name)
+	equippedItem = nil
+	HotbarState.clearEquipped()
+end
+
 -- Equip an item
 local function equipItem(item)
 	if not item then return end
@@ -141,22 +148,8 @@ local function equipItem(item)
 	end
 
 	equippedItem = item
-	ItemUI.setEquipped(item.slot)
+	HotbarState.setEquipped(item.slot)
 	print("[ItemController] Equipped:", item.name, "(Hold Q to use, Tab to unequip)")
-end
-
--- Unequip current item
-local function unequipItem()
-	if not equippedItem then return end
-
-	-- Release any active action
-	if equippedItem.controller and equippedItem.controller.release then
-		equippedItem.controller.release()
-	end
-
-	print("[ItemController] Unequipped:", equippedItem.name)
-	equippedItem = nil
-	ItemUI.clearEquipped()
 end
 
 -- Use the equipped item
@@ -214,8 +207,8 @@ local function onCharacterAdded(newCharacter)
 	-- Initialize all items
 	initializeItems()
 
-	-- Create/refresh the UI
-	ItemUI.create(playerGui, ITEMS)
+	-- Update hotbar state for React UI
+	HotbarState.setItems(ITEMS)
 end
 
 -- Character removing handler
@@ -319,4 +312,7 @@ if player.Character then
 	onCharacterAdded(player.Character)
 end
 
-print("[ItemController] Ready! Press 1-3 to equip items")
+-- Initialize hotbar state for React UI
+HotbarState.setItems(ITEMS)
+
+print("[ItemController] Ready! Press 1-2 to equip items")

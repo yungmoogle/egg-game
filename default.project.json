@@ -4,6 +4,9 @@
     "$className": "DataModel",
 
     "ReplicatedStorage": {
+      "HotbarState": {
+        "$path": "src/shared/HotbarState.luau"
+      },
       "StageConfig": {
         "$path": "src/shared/StageConfig.luau"
       },
@@ -48,7 +51,15 @@
 
     "StarterPlayer": {
       "StarterPlayerScripts": {
-        "$path": "src/client"
+        "ReactUI": {
+          "$path": "src/client/ReactUI.client.luau"
+        },
+        "ItemController": {
+          "$path": "src/client/ItemController.client.luau"
+        },
+        "components": {
+          "$path": "src/client/components"
+        }
       },
       "StarterCharacterScripts": {
         "$path": "src/character"

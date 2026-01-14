@@ -10,6 +10,7 @@ local EggConfig = require(EggModules.EggConfig)
 local EggUI = require(EggModules.EggUI)
 local EggEffects = require(EggModules.EggEffects)
 local EggPhysics = require(EggModules.EggPhysics)
+local GameConfig = require(ReplicatedStorage.GameCustomization.Config)
 
 -- References
 local player = Players.LocalPlayer
@@ -113,6 +114,11 @@ end)
 local function canBoost()
 	if isDead then return false end
 
+	-- DevMode: unlimited boost
+	if GameConfig.DevMode then
+		return true
+	end
+
 	local effectiveMode = getEffectiveBoostMode()
 	if effectiveMode == "consumable" then
 		return boostCount > 0
@@ -203,8 +209,14 @@ local function crackEgg()
 
 	EggEffects.crackEgg(pos, skinColor, yolkColor)
 
-	task.wait(2)
-	player:LoadCharacter()
+	-- Wait 5 seconds before respawning at lobby
+	task.wait(5)
+
+	-- Request respawn from server (at lobby)
+	local RespawnRemote = ReplicatedStorage:WaitForChild("RespawnRequest", 5)
+	if RespawnRemote then
+		RespawnRemote:FireServer(true) -- true = respawn at lobby
+	end
 end
 
 -- Update squash animation during charge
