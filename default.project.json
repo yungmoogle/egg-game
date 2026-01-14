@@ -1,0 +1,83 @@
+{
+  "name": "eggroll",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "StageConfig": {
+        "$path": "src/shared/StageConfig.luau"
+      },
+      "EggModules": {
+        "$path": "src/shared/EggModules"
+      },
+      "Items": {
+        "$path": "src/shared/Items"
+      },
+      "GameCustomization": {
+        "$path": "src/shared/GameCustomization"
+      },
+      "CustomizationSystem": {
+        "$path": "src/shared/CustomizationSystem"
+      },
+      "Packages": {
+        "$path": "Packages"
+      },
+      "SkinRemotes": {
+        "$path": "assets/ReplicatedStorage/SkinRemotes.rbxm"
+      },
+      "CustomizationRemotes": {
+        "$path": "assets/ReplicatedStorage/CustomizationRemotes.rbxm"
+      }
+    },
+
+    "ServerScriptService": {
+      "$path": "src/server"
+    },
+
+    "ServerStorage": {
+      "StageTemplates": {
+        "$path": "assets/ServerStorage/StageTemplates.rbxm"
+      },
+      "TrackPieces": {
+        "$path": "assets/ServerStorage/TrackPieces.rbxm"
+      },
+      "Entities": {
+        "$path": "assets/ServerStorage/Entities.rbxm"
+      }
+    },
+
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "$path": "src/client"
+      },
+      "StarterCharacterScripts": {
+        "$path": "src/character"
+      },
+      "StarterCharacter": {
+        "$path": "assets/StarterCharacter.rbxm"
+      }
+    },
+
+    "Workspace": {
+      "Lobby": {
+        "$path": "assets/Workspace/Lobby.rbxm"
+      },
+      "Stages": {
+        "$path": "assets/Workspace/Stages.rbxm"
+      },
+      "TrackPieceWorkshop": {
+        "$path": "assets/Workspace/TrackPieceWorkshop.rbxm"
+      },
+      "Props": {
+        "$path": "assets/Workspace/Props.rbxm"
+      },
+      "Terrain": {
+        "$path": "assets/Terrain.rbxm"
+      }
+    },
+
+    "Lighting": {
+      "$path": "assets/Lighting.rbxm"
+    }
+  }
+}
